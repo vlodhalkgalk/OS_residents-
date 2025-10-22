@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обратная связь от резидентов — Тюмень</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 50%, #0a0a0a 100%);
+            color: #ffffff;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6b46c1 0%, #9333ea 100%);
+            padding: 40px 0;
+            box-shadow: 0 10px 40px rgba(147, 51, 234, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .logo {
+            height: 80px;
+            width: auto;
+            filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.2));
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .feedback-grid {
+            display: grid;
+            gap: 40px;
+            padding: 60px 0;
+        }
+
+        .feedback-card {
+            background: linear-gradient(135deg, rgba(30, 30, 40, 0.8) 0%, rgba(20, 20, 30, 0.9) 100%);
+            border-radius: 24px;
+            padding: 40px;
+            border: 2px solid rgba(147, 51, 234, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feedback-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #6b46c1 0%, #9333ea 50%, #ec4899 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .feedback-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(147, 51, 234, 0.6);
+            box-shadow: 0 20px 60px rgba(147, 51, 234, 0.3);
+        }
+
+        .feedback-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            margin-bottom: 30px;
+        }
+
+        .name {
+            font-size: clamp(24px, 3vw, 32px);
+            font-weight: 800;
+            background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+
+        .position {
+            font-size: clamp(16px, 2vw, 18px);
+            color: #a78bfa;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: clamp(18px, 2.5vw, 22px);
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(180deg, #9333ea 0%, #ec4899 100%);
+            border-radius: 2px;
+        }
+
+        .feedback-text {
+            font-size: clamp(16px, 2vw, 18px);
+            color: #e2e8f0;
+            line-height: 1.8;
+        }
+
+        .improvement {
+            background: rgba(147, 51, 234, 0.1);
+            border-left: 4px solid #9333ea;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: clamp(16px, 2vw, 18px);
+            color: #e2e8f0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+            border: 2px solid #9333ea;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: clamp(14px, 1.8vw, 16px);
+            font-weight: 600;
+            color: #e9d5ff;
+        }
+
+        .highlight {
+            color: #fbbf24;
+            font-weight: 700;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: #94a3b8;
+            font-size: clamp(14px, 1.8vw, 16px);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 30px 0;
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo {
+                height: 60px;
+            }
+
+            .feedback-card {
+                padding: 30px 24px;
+            }
+
+            .feedback-grid {
+                gap: 30px;
+                padding: 40px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .feedback-card {
+                padding: 24px 20px;
+            }
+
+            .section {
+                margin-bottom: 24px;
+            }
+
+            .status-badge {
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <img src="https://raw.githubusercontent.com/vlodhalkgalk/SD_photo/refs/heads/main/%D0%BB%D0%BE%D0%B3%D0%BE%202.png" alt="Логотип" class="logo">
+                <h1>Обратная связь от резидентов</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="feedback-grid">
+            <!-- Максим Логинов -->
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="name">Максим Логинов</div>
+                    <div class="position">Организатор мероприятий для предпринимателей «Завтрак чемпиона»</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Отзыв</div>
+                    <div class="feedback-text">Я как, человек который много участвовал в подобных поездках, хочу отметить шикарную организацию, наполнение и конечно же контингент, все доброжелательны и открыты, спасибо большое! Тюмень предстала совсем другой для меня</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Улучшить</div>
+                    <div class="improvement">Может быть добавил какие-то нетворкинг активности для участников, чтобы лучше познакомиться</div>
+                </div>
+                
+                <div class="section">
+                    <span class="status-badge">Не участвует в мастермайнде, но интересуется вступлением</span>
+                </div>
+            </div>
+
+            <!-- Алексей Ефимов -->
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="name">Алексей Ефимов</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Отзыв</div>
+                    <div class="feedback-text">Полностью доволен</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Улучшить</div>
+                    <div class="improvement">Больше нетворкинга</div>
+                </div>
+                
+                <div class="section">
+                    <span class="status-badge">Не участвует в мастермайнде</span>
+                </div>
+            </div>
+
+            <!-- Дмитрий Дубин -->
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="name">Дмитрий Дубин</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Отзыв</div>
+                    <div class="feedback-text">Очень понравилось, понравились проекты, они развивают город и они про открытие и развитие</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Улучшить</div>
+                    <div class="improvement">Больше нетворкинга</div>
+                </div>
+                
+                <div class="section">
+                    <span class="status-badge">Не участвует в мастермайнде</span>
+                </div>
+            </div>
+
+            <!-- Артем Григорьев -->
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="name">Артем Григорьев</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Отзыв</div>
+                    <div class="feedback-text">Полностью доволен</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Улучшить</div>
+                    <div class="improvement">Найти замену культурного досуга</div>
+                </div>
+                
+                <div class="section">
+                    <span class="status-badge">Участвует в мастермайнде</span>
+                </div>
+            </div>
+
+            <!-- Антон Тарасенко -->
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="name">Антон Тарасенко</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Отзыв</div>
+                    <div class="feedback-text">Полностью доволен</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Улучшить</div>
+                    <div class="improvement">Больше свободного времени</div>
+                </div>
+                
+                <div class="section">
+                    <span class="status-badge">Не участвует в мастермайнде</span>
+                </div>
+            </div>
+
+            <!-- Ираклий Мардер -->
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="name">Ираклий Мардер</div>
+                    <div class="position">Спортивные студии, их оснащение</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Отзыв</div>
+                    <div class="feedback-text">Все очень понравилось и организация на высоком уровне! всем большое спасибо! Единственное, не совсем понял что за выезд в Дубай и что там будет, возможно упустил информацию</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Улучшить</div>
+                    <div class="improvement">Меньше досуговых мероприятий</div>
+                </div>
+                
+                <div class="section">
+                    <span class="status-badge">Не участвует в мастермайнде, обсудим вступление в январе</span>
+                </div>
+            </div>
+
+            <!-- Дмитрий Русских -->
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="name">Дмитрий Русских</div>
+                    <div class="position">Мясокомбинат «ОричиБиф», ЮК «Золото Русских» (бизнес жены)</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Отзыв</div>
+                    <div class="feedback-text">Очень правильное мероприятие. Приглашайте еще</div>
+                </div>
+                
+                <div class="section">
+                    <span class="status-badge"><span class="highlight">Заинтересовал проект Басманной</span> • Не участвует в мастермайнде, обсудим вступление в январе</span>
+                </div>
+            </div>
+
+            <!-- Станислав Куртышев -->
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="name">Станислав Куртышев</div>
+                    <div class="position">Редевелопмент торговых пространств в Уфе</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Отзыв</div>
+                    <div class="feedback-text">Было очень приятно познакомиться с основателями и резидентами фонда, обсудить бизнес, инвестиции и разные жизненные вопросы. Организация и насыщенность программы на высоте!</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Дополнительно</div>
+                    <div class="feedback-text">Вы молодцы! Организация досуга, трансфера и деловой части на высоком уровне</div>
+                </div>
+                
+                <div class="section">
+                    <span class="status-badge">Не участвует в мастермайнде, готов обсудить вступление в январе</span>
+                </div>
+            </div>
+
+            <!-- Олег Капитонов -->
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="name">Олег Капитонов</div>
+                    <div class="position">Бывший резидент</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Отзыв</div>
+                    <div class="feedback-text">В досуговой части кажется что не зацепил природную часть нового региона было странно. В деловой все более чем. Возможно было бы круто какие-то круглые столы провести еще</div>
+                </div>
+                
+                <div class="section">
+                    <span class="status-badge">Не летит на мастермайнд, не планирует вступать / хочет в совет директоров</span>
+                </div>
+            </div>
+
+            <!-- Константин Федоров -->
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="name">Константин Федоров</div>
+                    <div class="position">Финансовый консалтинг (международные платежи и решать задачи с внешнеэкономической деятельностью)</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Отзыв</div>
+                    <div class="feedback-text">Полностью доволен</div>
+                </div>
+                
+                <div class="section">
+                    <span class="status-badge">Участвует в мастермайнде, думает насчет вступления</span>
+                </div>
+            </div>
+
+            <!-- Станислав Тищенко -->
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="name">Станислав Тищенко</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Отзыв</div>
+                    <div class="feedback-text">Отличная атмосфера</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Улучшить</div>
+                    <div class="improvement">Больше нетворкинга</div>
+                </div>
+                
+                <div class="section">
+                    <span class="status-badge">Думает насчет мастермайнда</span>
+                </div>
+            </div>
+
+            <!-- Алексей Мельников -->
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="name">Алексей Мельников</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Отзыв</div>
+                    <div class="feedback-text">Всё очень понравилось. Самое ценное в этой поездке – это люди, команда фонда его основатели и резиденты</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Дополнительно</div>
+                    <div class="feedback-text">Это было потрясающая информативно и невероятно душевно одновременно. Если удастся сохранить такой формат на будущие поездке это будет просто великолепно</div>
+                </div>
+                
+                <div class="section">
+                    <span class="status-badge"><span class="highlight">Заинтересовал проект Басманной</span></span>
+                </div>
+            </div>
+
+            <!-- Иван Шмурыгин -->
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="name">Иван Шмурыгин</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Отзыв</div>
+                    <div class="feedback-text">Полностью доволен</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Улучшить</div>
+                    <div class="improvement">Вэлком пэк – давать снеки: орешки, протеиновые батончики. Высылать программу каждый день. Указывать время и рекомендации по обеду, если он не централизован. Обыграть бейджики с именами для участников. Планировать время на обед</div>
+                </div>
+                
+                <div class="section">
+                    <span class="status-badge">Не участвует в мастермайнде</span>
+                </div>
+            </div>
+
+            <!-- Марина Тогушева -->
+            <div class="feedback-card">
+                <div class="card-header">
+                    <div class="name">Марина Тогушева</div>
+                    <div class="position">Ex-топ-менеджер Ростелеком. Специализируется на M&A</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Отзыв</div>
+                    <div class="feedback-text">Самые наилучшие впечатления, все на высшем уровне. В Дубай мне ехать рано, так как нет предмета для разборов. К другим поездкам с удовольствием присоединюсь, если пригласите</div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-title">Улучшить</div>
+                    <div class="improvement">У меня получилось слишком много времени в Марциале. Было бы здорово, если бы вместо выпавшей экскурсии в музей Распутина был предложен другой музей / культ досуг</div>
+                </div>
+                
+                <div class="section">
+                    <span class="status-badge"><span class="highlight">Заинтересовал проект Басманной</span></span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            © 2025 Обратная связь от резидентов • Поездка в Тюмень
+        </div>
+    </footer>
+</body>
+</html>
